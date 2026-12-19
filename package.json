@@ -1,0 +1,46 @@
+{
+  "name": "@tamacat/svelte-ui",
+  "version": "0.1.0",
+  "description": "Small Svelte 5 components on native HTML elements, without other dependencies",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tamacat/tamacat-svelte-ui.git"
+  },
+  "type": "module",
+  "files": [
+    "src",
+    "esbuild-plugin.mjs",
+    "NOTICE"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./esbuild-plugin": "./esbuild-plugin.mjs",
+    "./*.svelte": {
+      "types": "./src/*.svelte",
+      "svelte": "./src/*.svelte",
+      "default": "./src/*.svelte"
+    },
+    "./chart": "./src/chart.ts",
+    "./labels": "./src/labels.ts",
+    "./range": "./src/range.ts",
+    "./table": "./src/table.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "node --test test/*.test.ts",
+    "demo": "node demo/build.mjs",
+    "demo:serve": "node demo/build.mjs --serve"
+  },
+  "peerDependencies": {
+    "svelte": "^5.29.0"
+  },
+  "devDependencies": {
+    "@sveltejs/ts-content-mapper": "0.2.1",
+    "esbuild": "0.28.2",
+    "svelte": "5.61.1",
+    "svelte-check": "4.8.1",
+    "typescript": "7.1.2"
+  }
+}
